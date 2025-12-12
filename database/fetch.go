@@ -57,7 +57,7 @@ SELECT
 	problems,
 	score,
 	coalesce(streak, 0) AS streak,
-	rank() OVER (ORDER BY days DESC, score DESC, problems DESC, streak DESC) AS place
+	rank() OVER (ORDER BY (days * 0.85 + score * 0.15) DESC) AS place
 FROM total_cte
 LEFT JOIN streak_cte
 USING (username)
